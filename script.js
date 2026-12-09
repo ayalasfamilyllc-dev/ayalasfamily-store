@@ -36,3 +36,64 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":
 function openImagePreview(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const modal=document.getElementById("imagePreview"),img=document.getElementById("imagePreviewImage");img.src=p.image;img.alt=p.name;document.getElementById("imagePreviewTitle").textContent=p.name;modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");}
 function closeImagePreview(){const modal=document.getElementById("imagePreview");if(!modal)return;modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeImagePreview();});
+
+
+document.getElementById("submitOrderButton")?.addEventListener("click", async () => {
+  const name = document.getElementById("customerName").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  const city = document.getElementById("customerCity").value.trim();
+  const state = document.getElementById("customerState").value.trim();
+  const zip = document.getElementById("customerZip").value.trim();
+  const status = document.getElementById("orderStatus");
+  const button = document.getElementById("submitOrderButton");
+
+  if (!cart.length) {
+    status.textContent = "Your cart is empty.";
+    return;
+  }
+
+  if (!name || !email || !phone || !address || !city || !state || !zip) {
+    status.textContent = "Please complete all shipping information.";
+    return;
+  }
+
+  const orderDetails = cart.map(item =>
+    `${item.name} | Size: ${item.size} | Quantity: ${item.qty} | Price: ${money(item.price * item.qty)}`
+  ).join("\n");
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  button.disabled = true;
+  status.textContent = "Sending your order...";
+
+  try {
+    const response = await fetch("https://formspree.io/f/xvkrzbgl", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        phone,
+        address,
+        city,
+        state,
+        zip,
+        order: orderDetails,
+        total: money(total)
+      })
+    });
+
+    if (!response.ok) throw new Error("Order submission failed.");
+
+    status.textContent = "Your order details were sent successfully! Please complete payment below.";
+  } catch (error) {
+    status.textContent = "Sorry, we couldn't send your order. Please try again.";
+  } finally {
+    button.disabled = false;
+  }
+});
