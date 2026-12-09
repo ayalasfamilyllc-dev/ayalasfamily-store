@@ -147,6 +147,39 @@
     <div class="cart-head"><h3>Your Cart</h3><button onclick="closeCart()">×</button></div>
     <div id="cartItems" class="cart-items"></div>
     <div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+   
+<div class="order-form">
+  <h3>Shipping Information</h3>
+  <p>Please enter your information so we can prepare your order.</p>
+
+  <label>Full Name</label>
+  <input type="text" id="customerName" placeholder="Your full name" required>
+
+  <label>Email Address</label>
+  <input type="email" id="customerEmail" placeholder="Your email" required>
+
+  <label>Phone Number</label>
+  <input type="tel" id="customerPhone" placeholder="Your phone number" required>
+
+  <label>Street Address</label>
+  <input type="text" id="customerAddress" placeholder="Street address" required>
+
+  <label>City</label>
+  <input type="text" id="customerCity" placeholder="City" required>
+
+  <label>State</label>
+  <input type="text" id="customerState" placeholder="State" required>
+
+  <label>ZIP Code</label>
+  <input type="text" id="customerZip" placeholder="ZIP code" required>
+
+  <button type="button" id="submitOrderButton" class="pay-button">
+    SUBMIT ORDER DETAILS
+  </button>
+
+  <p id="orderStatus"></p>
+</div>
+
     <div class="payment-area">
       <p>PAYMENT BUTTONS</p>
       <button class="pay-button" onclick="checkout('cashapp')">PAY WITH CASH APP</button>
