@@ -54,7 +54,7 @@
         <a class="button button-light" href="#shop">SHOP NOW <span>→</span></a>
       </div>
       <div class="hero-art">
-        <img src="assets/images/hero.svg" alt="Fashion models wearing THREADS shirts"
+        <img src="assets/images/Lifestyle-Collage.png" alt="Fashion models wearing THREADS shirts"
              onerror="this.style.display='none'; this.parentElement.classList.add('hero-fallback')">
       </div>
     </section>
@@ -95,6 +95,15 @@
       <div id="productGrid" class="product-grid"></div>
     </section>
 
+
+    <section class="lifestyle-section" aria-labelledby="lifestyle-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">REAL-LIFE STYLE INSPIRATION</p><h2 id="lifestyle-title">MADE FOR EVERY YOU</h2></div>
+      </div>
+      <img class="lifestyle-collage" src="assets/images/Lifestyle-Collage.png" alt="Lifestyle inspiration featuring adults and children in T-shirts and a Chihuahua in a pet shirt">
+      <p class="lifestyle-caption">Style-inspiration photos only; actual shirt colors, artwork placement, and pet-shirt availability may vary by product.</p>
+    </section>
+
     <section class="pet-note">
       <p class="eyebrow">A LITTLE SOMETHING FOR THE LITTLE DOGS</p>
       <h2>SMALL-DOG TEES ARE A SEPARATE FIT.</h2>
@@ -110,11 +119,11 @@
         <p>Because no matter your size, your story is always in style.</p>
         <a class="button button-dark" href="#contact">OUR STORY <span>→</span></a>
       </div>
-      <div class="story-family"><img src="assets/images/story.svg" alt="Family wearing shirts" onerror="this.parentElement.classList.add('story-fallback')"></div>
+      <div class="story-family"><img src="assets/images/Brand-lifestyle-concept.png" alt="Family wearing shirts" onerror="this.parentElement.classList.add('story-fallback')"></div>
     </section>
 
     <section class="benefits">
-      <div><b>♧</b><span><strong>FREE SHIPPING</strong>Free shipping on orders over $75</span></div>
+      <div><b>♧</b><span><strong>FREE SHIPPING</strong>On orders over $50</span></div>
       <div><b>♢</b><span><strong>SECURE PAYMENTS</strong>Shop with confidence</span></div>
       <div><b>↻</b><span><strong>EASY RETURNS</strong>Hassle-free within 30 days</span></div>
       <div><b>♡</b><span><strong>LIFETIME QUALITY</strong>Built to last</span></div>
@@ -125,7 +134,11 @@
     <div class="footer-main">
       <div class="footer-brand"><div class="text-logo">AYALASFAMILY.LLC<small>SHIRTS FOR EVERY YOU</small></div></div>
       <div class="footer-links"><a href="#shop">Shop</a><a href="#story">About</a><a href="#sizes">Size Guide</a><a href="#story">Story</a><a href="#contact">Contact</a></div>
-      <div class="newsletter"><b>JOIN OUR COMMUNITY</b><p>Get exclusive deals, new arrivals & style inspo.</p><form onsubmit="subscribe(event)"><input id="email" type="email" placeholder="Your email address" required><button>→</button></form></div>
+      <div class="newsletter"><b>CONTACT AYALASFAMILY.LLC</b>
+        <p><a href="mailto:ayalasfamily.llc@gmail.com">ayalasfamily.llc@gmail.com</a></p>
+        <p><a href="tel:+18562009074">856-200-9074</a> · <a href="https://wa.me/18562009074" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+18562009074" target="_blank" rel="noopener">Telegram</a></p>
+        <p>Questions about sizing or an order? Contact us before checkout.</p>
+        <b>JOIN OUR COMMUNITY</b><p>Get exclusive deals, new arrivals & style inspo.</p><form onsubmit="subscribe(event)"><input id="email" type="email" placeholder="Your email address" required><button>→</button></form></div>
     </div>
     <div class="footer-bottom"><span>© 2026 AyalasFamily.LLC. All rights reserved.</span><span>Store preview · Checkout setup required before taking orders</span></div>
   </footer>
@@ -136,12 +149,15 @@
     <div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
     <div class="payment-area">
       <p>PAYMENT BUTTONS</p>
+      <button class="pay-button" onclick="checkout('cashapp')">PAY WITH CASH APP</button>
+      <button class="paypal-button" onclick="checkout('paypal')">PAY WITH PAYPAL</button>
       <button class="pay-button" onclick="checkout('stripe')">CHECKOUT WITH CARD</button>
-      <button class="paypal-button" onclick="checkout('paypal')">CHECKOUT WITH PAYPAL</button>
-      <small>Hosted payment links must be added in <b>products.js</b> before accepting orders. No payment details are collected by this website.</small>
+      <small>Cash App and PayPal open external payment pages. This draft does not send cart details or order totals automatically, so confirm the amount and order details with the store before paying. Card checkout is not connected yet.</small>
     </div>
   </div>
   <div id="overlay" class="overlay" onclick="closeCart()"></div>
+  <div id="imagePreview" class="image-preview-modal" role="dialog" aria-modal="true" aria-labelledby="imagePreviewTitle" aria-hidden="true" onclick="if(event.target===this)closeImagePreview()"><div class="image-preview-panel"><button class="image-preview-close" type="button" aria-label="Close image preview" onclick="closeImagePreview()">×</button><h2 id="imagePreviewTitle">Design</h2><img id="imagePreviewImage" src="" alt=""></div></div>
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ <span>TOP</span></button>
 
   <script src="products.js"></script>
   <script src="script.js"></script>
