@@ -99,33 +99,40 @@ footer{background:#090909;color:#fff;padding:38px 5% 20px}.footer-main{display:g
 }
 
 
-/* Fix shopping cart scrolling and visibility */
+/* Shopping cart scrolling fix - revised */
 .cart-drawer {
-  box-sizing: border-box;
+  display: block;
+  position: fixed;
+  top: 0;
+  right: -430px;
+  width: min(430px, 100%);
   height: 100vh;
   height: 100dvh;
   max-height: 100dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  box-sizing: border-box;
   padding: 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  background: #fff;
 }
 
-.cart-head,
-.cart-items,
-.cart-total,
-.order-form,
-.payment-area {
-  flex-shrink: 0;
+.cart-drawer.open {
+  right: 0;
 }
 
 .cart-head {
+  display: flex;
+  justify-content: space-between;
   padding-bottom: 15px;
+  border-bottom: 1px solid #ddd;
 }
 
 .cart-items {
-  flex: 0 0 auto;
-  max-height: 28vh;
-  overflow-y: auto;
+  display: block;
+  max-height: none;
+  overflow: visible;
   padding: 12px 0;
 }
 
@@ -148,8 +155,15 @@ footer{background:#090909;color:#fff;padding:38px 5% 20px}.footer-main{display:g
   font-size: 12px;
 }
 
-.cart-total,
-.payment-area,
-.order-form {
-  flex-shrink: 0;
+.cart-total {
+  display: flex;
+  justify-content: space-between;
 }
+
+.order-form,
+.payment-area {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
