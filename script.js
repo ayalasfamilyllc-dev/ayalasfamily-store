@@ -20,7 +20,7 @@ function renderProducts(){
  const active=[...document.querySelectorAll(".filters button")].find(b=>{const t=b.textContent.toLowerCase();return currentFilter==="all"?t.includes("all designs"):t.includes(({gaming:"gaming",funny:"funny",baby:"pastel",dogs:"dog-themed"})[currentFilter]||currentFilter)});if(active)active.classList.add("active");
 }
 function filterProducts(category){currentFilter=category;renderProducts();document.getElementById("shop")?.scrollIntoView({behavior:"smooth"});}
-function addToCart(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const size=document.getElementById(`size-${id}`)?.value||"M";const price=sizePrice(size,p.category,p.price);const key=`${id}-${size}`;const item=cart.find(x=>x.key===key);if(item)item.qty++;else cart.push({key,id,name:p.name,image:p.image,size,price,qty:1});saveCart();openCart();}
+function addToCart(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const size=document.getElementById(`size-${id}`)?.value||"M";const color=document.getElementById(`color-${id}`)?.value||"Black";const price=sizePrice(size,p.category,p.price);const key=`${id}-${size}-${color}`;const item=cart.find(x=>x.key===key);if(item)item.qty++;else cart.push({key,id,name:p.name,image:p.image,size,color,price,qty:1});saveCart();openCart();}
 function removeFromCart(key){cart=cart.filter(x=>x.key!==key);saveCart();}
 function changeQty(key,delta){const x=cart.find(i=>i.key===key);if(!x)return;x.qty+=delta;if(x.qty<=0)removeFromCart(key);else saveCart();}
 function saveCart(){localStorage.setItem("ayalasFamilyCart",JSON.stringify(cart));updateCart();}
