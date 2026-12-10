@@ -14,7 +14,39 @@ function sizePrice(size, category="adult", base=24.99){
 function renderProducts(){
  const grid=document.getElementById("productGrid"); if(!grid) return;
  const list=currentFilter==="all"?PRODUCTS:PRODUCTS.filter(p=>(p.collection||[]).includes(currentFilter));
- grid.innerHTML=list.map(p=>`<article class="product-card"><div class="product-photo">${p.badge?`<span class="badge">${escapeHtml(p.badge)}</span>`:""}<button class="image-preview" type="button" aria-label="View larger image of ${escapeHtml(p.name)}" onclick="openImagePreview(${p.id})"><img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder')"></button></div><div class="product-info"><h3>${escapeHtml(p.name)}</h3><label class="size-choice">Size <select id="size-${p.id}" aria-label="Choose size for ${escapeHtml(p.name)}"><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option><option value="2XL">2XL</option><option value="3XL">3XL</option></select></label><label class="color-choice">Color <select id="color-${p.id}" aria-label="Choose shirt color for ${escapeHtml(p.name)}"><option>Black</option><option>White</option><option>Navy</option><option>Royal Blue</option><option>Red</option><option>Heather Gray</option><option>Forest Green</option><option>Pink</option><option>Purple</option><option>Maroon</option><option>Sand</option><option>Orange</option></select></label><div class="price" id="price-${p.id}">${money(p.price)}</div><button class="add-button" onclick="addToCart(${p.id})">ADD TO CART</button></div></article>`).join("");
+ grid.innerHTML=list.map(p=>`<article class="product-card"><div class="product-photo">${p.badge?`<span class="badge">${escapeHtml(p.badge)}</span>`:""}<button class="image-preview" type="button" aria-label="View larger image of ${escapeHtml(p.name)}" onclick="openImagePreview(${p.id})"><img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder')"></button></div><div class="product-info"><h3>${escapeHtml(p.name)}</h3><label class="size-choice">Size <select id="size-${p.id}" aria-label="Choose size for ${escapeHtml(p.name)}"><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option><option value="2XL">2XL</option><option value="3XL">3XL</option></select></label><label class="color-choice">Color
+  <select id="color-${p.id}" aria-label="Choose shirt color for ${escapeHtml(p.name)}">
+    <option>Black</option>
+    <option>White</option>
+    <option>Navy</option>
+    <option>Royal Blue</option>
+    <option>Red</option>
+    <option>Heather Gray</option>
+    <option>Forest Green</option>
+    <option>Pink</option>
+    <option>Purple</option>
+    <option>Maroon</option>
+    <option>Sand</option>
+    <option>Orange</option>
+  </select>
+  <div class="color-swatches">
+    ${[
+      ["Black","#111111"],["White","#ffffff"],["Navy","#14213d"],
+      ["Royal Blue","#4169e1"],["Red","#e53935"],["Heather Gray","#b0b0b0"],
+      ["Forest Green","#228b22"],["Pink","#f4a6c1"],["Purple","#800080"],
+      ["Maroon","#800000"],["Sand","#d8c3a5"],["Orange","#f28c28"]
+    ].map(([name,color]) => `
+      <button type="button"
+        class="color-swatch"
+        style="background:${color}"
+        title="${name}"
+        aria-label="${name}"
+        aria-pressed="${name === "Black"}"
+        onclick="selectShirtColor(${p.id}, '${name}', this)">
+      </button>
+    `).join("")}
+  </div>
+</label><div class="price" id="price-${p.id}">${money(p.price)}</div><button class="add-button" onclick="addToCart(${p.id})">ADD TO CART</button></div></article>`).join("");
  document.querySelectorAll(".size-choice select").forEach(sel=>sel.addEventListener("change",()=>{const id=Number(sel.id.split("-")[1]);const p=PRODUCTS.find(x=>x.id===id);document.getElementById(`price-${id}`).textContent=money(sizePrice(sel.value,p.category,p.price));}));
  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
  const active=[...document.querySelectorAll(".filters button")].find(b=>{const t=b.textContent.toLowerCase();return currentFilter==="all"?t.includes("all designs"):t.includes(({gaming:"gaming",funny:"funny",baby:"pastel",dogs:"dog-themed"})[currentFilter]||currentFilter)});if(active)active.classList.add("active");
@@ -96,4 +128,16 @@ document.getElementById("submitOrderButton")?.addEventListener("click", async ()
   } finally {
     button.disabled = false;
   }
+
+  function selectShirtColor(id, color, button) {
+  document.getElementById(`color-${id}`).value = color;
+
+  button.parentElement.querySelectorAll(".color-swatch").forEach(swatch => {
+    swatch.classList.remove("selected");
+    swatch.setAttribute("aria-pressed", "false");
+  });
+
+  button.classList.add("selected");
+  button.setAttribute("aria-pressed", "true");
+}
 });
