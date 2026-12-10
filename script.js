@@ -129,7 +129,9 @@ document.getElementById("submitOrderButton")?.addEventListener("click", async ()
     button.disabled = false;
   }
 
-  function selectShirtColor(id, color, button) {
+ });
+
+function selectShirtColor(id, color, button) {
   document.getElementById(`color-${id}`).value = color;
 
   button.parentElement.querySelectorAll(".color-swatch").forEach(swatch => {
@@ -140,4 +142,3 @@ document.getElementById("submitOrderButton")?.addEventListener("click", async ()
   button.classList.add("selected");
   button.setAttribute("aria-pressed", "true");
 }
-});
