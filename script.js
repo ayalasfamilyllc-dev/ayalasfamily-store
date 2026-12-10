@@ -60,7 +60,7 @@ document.getElementById("submitOrderButton")?.addEventListener("click", async ()
   }
 
   const orderDetails = cart.map(item =>
-    `${item.name} | Size: ${item.size} | Quantity: ${item.qty} | Price: ${money(item.price * item.qty)}`
+   `${item.name} | Size: ${item.size} | Color: ${item.color || "Black"} | Quantity: ${item.qty} | Price: ${money(item.price * item.qty)}`
   ).join("\n");
 
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
