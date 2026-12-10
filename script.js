@@ -90,7 +90,7 @@ document.getElementById("submitOrderButton")?.addEventListener("click", async ()
 
     if (!response.ok) throw new Error("Order submission failed.");
 
-    status.textContent = "Thank you for shopping with AyalasFamily.LLC! ❤️ Your order details have been received. We will contact you shortly to confirm your order, payment, and shipping. Your order is not confirmed until payment is arranged." Please complete payment below.";
+  status.textContent = "Thank you for shopping with AyalasFamily.LLC! ❤️ Your order details have been received. We will contact you shortly to confirm your order, payment, and shipping. Your order is not confirmed until payment is arranged. Please complete payment below.";
   } catch (error) {
     status.textContent = "Sorry, we couldn't send your order. Please try again.";
   } finally {
