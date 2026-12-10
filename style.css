@@ -185,7 +185,7 @@ footer{background:#090909;color:#fff;padding:38px 5% 20px}.footer-main{display:g
   padding: 0;
 }
 
-.color-swatch:checked {
+.color-swatch.selected {
   outline: 2px solid #111;
   outline-offset: 3px;
 }
